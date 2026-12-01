@@ -2,9 +2,11 @@ name: Publicar no Instagram
 
 on:
   schedule:
-    # De hora em hora, das 8h às 20h de Brasília (11h–23h UTC), no minuto 7.
-    # O script só publica o que já chegou na hora e ainda não saiu.
-    - cron: '7 11-23 * * *'
+    # A cada 15 min, das 8h às 20h de Brasília (11h–23h UTC).
+    # O GitHub atrasa/pula execuções agendadas; rodar mais vezes aumenta a chance
+    # de sair na hora. O script só publica o que já chegou na hora e ainda não saiu.
+    # Para horário garantido, um agendador externo (cron-job.org) dispara o "workflow_dispatch".
+    - cron: '4,19,34,49 11-23 * * *'
   workflow_dispatch:
     inputs:
       post:

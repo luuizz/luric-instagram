@@ -74,7 +74,8 @@
   .post .thumb { width: 44px; height: 55px; object-fit: cover; flex: none; background: #000; display: block; }
   .post .info { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
   .post .tipo { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-  .post .hora { font-size: 12px; color: var(--suave); }
+  .post .hora { font-size: 13px; font-weight: 700; color: var(--texto); font-variant-numeric: tabular-nums; }
+  .post .hora small { font-weight: 400; color: var(--suave); font-size: 11px; }
   .status { font-size: 11px; display: inline-flex; align-items: center; gap: 5px; }
   .s-ok { color: var(--ok); } .s-erro { color: var(--erro); } .s-pausa { color: var(--suave); }
 
@@ -167,6 +168,12 @@
   const TIPOS = { carrossel: 'Carrossel', reel: 'Reel', estatico: 'Estático' };
   const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   const hh = (h) => h.replace(/^0/, '').replace(':00', 'h');
+  const horaSP = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+  function horaTxt(p) {
+    const pub = publicados[p.id];
+    if (pub && pub.publicadoEm) return `<small>saiu às</small> ${esc(horaSP(pub.publicadoEm))}`;
+    return `<small>entra às</small> ${esc(hh(p.hora))}`;
+  }
   const DOW = ['seg','ter','qua','qui','sex','sáb','dom'];
 
   let posts = [];
@@ -205,7 +212,7 @@
       ${thumbHtml(p)}
       <span class="info">
         <span class="tipo">${TIPOS[p.tipo] || '?'}</span>
-        <span class="hora">${esc(hh(p.hora))}</span>
+        <span class="hora">${horaTxt(p)}</span>
         <span class="status s-${s.k}"><i class="dot ${dot}"></i>${s.txt}</span>
       </span>
     </button>`;
@@ -291,6 +298,7 @@
           <h2>${TIPOS[p.tipo]} · ${d}/${m}/${y} às ${esc(hh(p.hora))}</h2>
           <div class="meta">
             <span class="chip status s-${s.k}"><i class="dot ${{ ok: 'd-ok', erro: 'd-erro', pausa: 'd-pausa', fila: 'd-fila' }[s.k]}"></i>${s.txt}</span>
+            ${publicados[p.id] && publicados[p.id].publicadoEm ? `<span class="chip">saiu às ${esc(horaSP(publicados[p.id].publicadoEm))}</span>` : ''}
             ${p.midias.length > 1 ? `<span class="chip">${p.midias.length} slides · use as setas</span>` : ''}
             <span class="chip">${[...p.legenda].length} caracteres</span>
           </div>
