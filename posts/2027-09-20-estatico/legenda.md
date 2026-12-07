@@ -1,6 +1,6 @@
 O nome técnico dele é banco de dados. 🗂️
 
-Pensa num fichário bem organizado: uma gaveta pros clientes, outra pros pedidos, outra pros produtos. Cada ficha tem os mesmos campos, e uma ficha pode apontar pra outra. O pedido #1048 diz qual cliente comprou, qual produto, quando entrega e se já foi pago. (Os dados da arte são exemplos.)
+Pensa num fichário bem organizado: uma gaveta pros clientes, outra pros pedidos, outra pros produtos. Cada ficha tem os mesmos campos, e uma ficha pode apontar pra outra. O pedido nº 1048 diz qual cliente comprou, qual produto, quando entrega e se já foi pago. (Os dados da arte são exemplos.)
 
 Isso é um banco de dados. Todo sistema, loja virtual ou área do cliente tem um por trás da tela 👇
 
