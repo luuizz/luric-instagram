@@ -33,7 +33,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      # Pega a main mais recente na hora em que o job roda (não o commit do disparo),
+      # pra enxergar o publicados.json atualizado por uma execução anterior e não publicar 2x.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
