@@ -17,7 +17,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { listarPosts, lerPost, RAIZ } from './posts.mjs';
+import { listarPosts, lerPost, RAIZ, ehVideo } from './posts.mjs';
 
 const args = process.argv.slice(2);
 const MODO_VERIFICAR = args.includes('--verificar');
@@ -144,7 +144,10 @@ async function publicar(post, igUserId) {
   } else if (post.tipo === 'carrossel') {
     const filhos = [];
     for (const [i, u] of urls.entries()) {
-      const { id } = await graph('POST', `/${igUserId}/media`, { image_url: u, is_carousel_item: 'true' });
+      const item = ehVideo(post.midias[i])
+        ? { media_type: 'VIDEO', video_url: u, is_carousel_item: 'true' }
+        : { image_url: u, is_carousel_item: 'true' };
+      const { id } = await graph('POST', `/${igUserId}/media`, item);
       await aguardarContainer(id, `slide ${i + 1}`);
       filhos.push(id);
     }
