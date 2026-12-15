@@ -4,7 +4,7 @@
 //   posts/AAAA-MM-DD-nome/
 //     legenda.md         -> texto puro da legenda (obrigatório)
 //     post.json          -> opcional: { "hora": "09:00", "pausado": true, "tipo": "..." }
-//     slides/*.jpg       -> carrossel (2 a 20 imagens, em ordem alfabética)
+//     slides/*.jpg|*.mp4 -> carrossel (2 a 20 itens, em ordem alfabética; .mp4 vira slide em vídeo)
 //     arte.jpg           -> estático
 //     *.mp4              -> reel (um vídeo só)
 //     capa.jpg           -> opcional: capa do reel
@@ -22,6 +22,8 @@ export const LIMITE_LEGENDA = 2200;
 export const LIMITE_HASHTAGS = 5;
 
 const ehJpeg = (f) => /\.jpe?g$/i.test(f);
+const ehSlide = (f) => /\.(jpe?g|mp4)$/i.test(f);
+export const ehVideo = (f) => /\.mp4$/i.test(f);
 
 function lerJsonOpcional(arquivo) {
   if (!fs.existsSync(arquivo)) return {};
@@ -59,7 +61,7 @@ export function lerPost(id) {
   const arquivos = fs.readdirSync(pasta);
   const pastaSlides = path.join(pasta, 'slides');
   const slides = fs.existsSync(pastaSlides)
-    ? fs.readdirSync(pastaSlides).filter(ehJpeg).sort().map((f) => `slides/${f}`)
+    ? fs.readdirSync(pastaSlides).filter(ehSlide).sort().map((f) => `slides/${f}`)
     : [];
   const pngsSemJpeg = fs.existsSync(pastaSlides)
     ? fs.readdirSync(pastaSlides).filter((f) => /\.png$/i.test(f))
@@ -79,7 +81,7 @@ export function lerPost(id) {
   if (tipo === 'carrossel') {
     midias = slides;
     if (slides.length < 2 || slides.length > 20)
-      erros.push(`carrossel com ${slides.length} slides em JPEG (precisa de 2 a 20; rode npm run preparar)`);
+      erros.push(`carrossel com ${slides.length} slides em JPEG/MP4 (precisa de 2 a 20; rode npm run preparar)`);
   } else if (tipo === 'reel') {
     if (videos.length !== 1) erros.push(`reel precisa de exatamente 1 .mp4 (achei ${videos.length})`);
     midias = videos.slice(0, 1);

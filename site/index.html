@@ -284,7 +284,7 @@
     const varios = p.midias.length > 1;
     const midia = p.tipo === 'reel'
       ? `<video src="${esc(p.midias[0])}" controls playsinline preload="metadata"></video>`
-      : `<div class="trilho">${p.midias.map((u, i) => `<div class="slide"><img src="${esc(u)}" alt="Slide ${i + 1}"></div>`).join('')}</div>
+      : `<div class="trilho">${p.midias.map((u, i) => `<div class="slide">${/\.mp4$/i.test(u) ? `<video src="${esc(u)}" muted loop autoplay playsinline style="width:100%;height:100%;aspect-ratio:auto;object-fit:cover"></video>` : `<img src="${esc(u)}" alt="Slide ${i + 1}">`}</div>`).join('')}</div>
         ${varios ? `<span class="num">1 / ${p.midias.length}</span>
         <button class="seta esq" aria-label="Slide anterior">‹</button>
         <button class="seta dir" aria-label="Próximo slide">›</button>
