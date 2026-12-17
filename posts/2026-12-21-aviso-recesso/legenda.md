@@ -1,4 +1,4 @@
-Aviso importante pra quem está planejando um site novo 👇
+A equipe descansa, mas o seu site não precisa parar. Aviso importante pra quem está planejando um site novo 👇
 
 📅 De 25/12 a 15/01 o atendimento da Luric.web entra em recesso.
 

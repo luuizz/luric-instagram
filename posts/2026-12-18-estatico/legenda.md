@@ -1,4 +1,4 @@
-A IA não escolhe no sorteio. 🤖
+Pra estar lá, não adianta torcer: a IA não escolhe no sorteio. 🤖
 
 Cada vez mais gente pergunta direto pro ChatGPT, pro Gemini ou pro Perplexity onde comprar, comer ou contratar alguma coisa. E a resposta já vem com nomes de empresas.
 
