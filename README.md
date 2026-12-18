@@ -56,7 +56,7 @@ Pra republicar um post, apague a entrada dele em `publicados.json`.
 
 App na Meta: **LuricPostagens** (ID `2086601232057574`), usando *Instagram API com login do Facebook*.
 Conta: `@luric.web`, ID `17841435258862236` (já é o padrão no código).
-Permissões do token: `instagram_basic` e `instagram_content_publish`.
+Permissões do token: `instagram_basic` e `instagram_content_publish` (publicar). Para o relatório de crescimento: `instagram_manage_insights`, `instagram_manage_comments` e `pages_read_engagement`.
 
 No repositório: **Settings > Secrets and variables > Actions**.
 
@@ -90,3 +90,7 @@ Se um post estiver aqui **e** agendado no Buffer, ele sai duas vezes. Os posts d
 A fila fica visível em **https://luuizz.github.io/luric-instagram/** (calendário com prévia de cada post, legenda e status).
 Pra ligar (uma vez só): **Settings > Pages > Build and deployment > Source: GitHub Actions**. Depois rode **Actions > Painel (GitHub Pages) > Run workflow**.
 O painel se atualiza sozinho quando entram posts novos, e o status "publicado" é lido ao vivo.
+
+## Relatório de crescimento
+
+Toda segunda às 8h o workflow **Relatório de crescimento** lê da Meta o alcance (inclusive em quem não segue), visitas ao perfil, novos seguidores, salvamentos e compartilhamentos de cada post, e os comentários ainda sem resposta. Grava em `relatorios/AAAA-MM-DD.md` (pra ler) e `.json` (pro agente ajustar o calendário). Dá pra rodar na hora em **Actions > Relatório de crescimento > Run workflow**.
