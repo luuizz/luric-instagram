@@ -1,4 +1,4 @@
-…porque cliente não compra o seu currículo. Ele compra o que você resolve pra ele. 👇
+Com o cliente, sempre. Porque cliente não compra o seu currículo: ele compra o que você resolve pra ele. 👇
 
 Faz o teste: abre o seu site e lê a primeira frase.
 
