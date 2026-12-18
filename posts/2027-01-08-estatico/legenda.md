@@ -1,4 +1,4 @@
-Ele garante uma coisa só. E não é essa. 🔒
+Ele garante que a conexão está protegida. Só isso. 🔒
 
 O cadeado ao lado do endereço (o famoso HTTPS) quer dizer que a conexão entre você e o site está criptografada. Ou seja: o que você digita ali não pode ser lido por alguém no meio do caminho, como numa rede de Wi-Fi pública.
 
