@@ -1,4 +1,4 @@
-Pagamento integrado transforma visita em venda. 💸
+Se o pagamento é integrado, deixa. E isso transforma visita em venda. 💸
 
 O Pix chegou em novembro de 2020 e virou o jeito favorito de muita gente pagar. É rápido, cai na hora e não precisa digitar número de cartão.
 
