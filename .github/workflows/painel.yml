@@ -38,7 +38,7 @@ jobs:
         run: |
           node scripts/fila.mjs
           mkdir -p _site
-          cp site/index.html site/fila.json _site/
+          cp site/index.html site/relatorio.html site/fila.json _site/
           cp -r posts _site/posts
           cp publicados.json _site/
       - uses: actions/configure-pages@v5
