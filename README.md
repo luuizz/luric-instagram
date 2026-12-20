@@ -94,3 +94,7 @@ O painel se atualiza sozinho quando entram posts novos, e o status "publicado" �
 ## Relatório de crescimento
 
 Toda segunda às 8h o workflow **Relatório de crescimento** lê da Meta o alcance (inclusive em quem não segue), visitas ao perfil, novos seguidores, salvamentos e compartilhamentos de cada post, e os comentários ainda sem resposta. Grava em `relatorios/AAAA-MM-DD.md` (pra ler) e `.json` (pro agente ajustar o calendário). Dá pra rodar na hora em **Actions > Relatório de crescimento > Run workflow**.
+
+## Story automático
+
+Quando a variável `STORIES_AUTOMATICOS` = `sim` (Settings > Secrets and variables > Actions > Variables), cada post que sai no feed ganha um Story com a capa em destaque e a etiqueta "post novo" (imagem gerada por `scripts/story.mjs`, guardada em `stories/`). Pra pular um post: `post.json` com `{"story": false}`.
