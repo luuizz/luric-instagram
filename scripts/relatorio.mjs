@@ -259,5 +259,22 @@ fs.mkdirSync(pasta, { recursive: true });
 fs.writeFileSync(path.join(pasta, `${hojeSP}.md`), md);
 fs.writeFileSync(path.join(pasta, `${hojeSP}.json`), JSON.stringify(dados, null, 2));
 fs.writeFileSync(path.join(pasta, 'ultimo.json'), JSON.stringify(dados, null, 2));
+
+// histórico semanal (uma linha por relatório) pro gráfico do painel
+const arqHist = path.join(pasta, 'historico.json');
+const hist = fs.existsSync(arqHist) ? JSON.parse(fs.readFileSync(arqHist, 'utf8')) : [];
+const linha = {
+  data: hojeSP,
+  seguidores: perfil.followers_count ?? null,
+  alcance: contaAtual.reach ?? null,
+  alcanceNaoSeguidores: contaAtual.reach_non_follower ?? null,
+  engajadas: contaAtual.accounts_engaged ?? null,
+  visitasPerfil: contaAtual.profile_views ?? null,
+  novosSeguidores: contaAtual.segue_follower ?? null,
+  posts: daJanela.length,
+};
+const semDia = hist.filter((h) => h.data !== hojeSP);
+semDia.push(linha);
+fs.writeFileSync(arqHist, JSON.stringify(semDia.sort((a, b) => (a.data < b.data ? -1 : 1)), null, 2));
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
 console.log(md);
