@@ -67,3 +67,33 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      # Story divulgando o post que acabou de sair. Liga com a variável STORIES_AUTOMATICOS = sim
+      # (Settings > Secrets and variables > Actions > Variables).
+      - name: Story do post novo
+        id: story
+        if: vars.STORIES_AUTOMATICOS == 'sim' && !inputs.simular && !inputs.validar
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          GRAPH_HOST: ${{ vars.GRAPH_HOST }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+        run: |
+          if ! node -e "const p=require('./publicados.json');process.exit(Object.values(p).some(v=>!v.story&&Date.now()-new Date(v.publicadoEm)<12*36e5)?0:1)"; then
+            echo "Nenhum post novo pra divulgar."; exit 0
+          fi
+          sudo apt-get install -y -qq fonts-inter >/dev/null
+          npm ci --silent
+          node scripts/stories.mjs
+
+      - name: Registrar Stories
+        if: always() && steps.story.outcome != 'skipped'
+        run: |
+          if ! git diff --quiet publicados.json; then
+            git config user.name "luric-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add publicados.json
+            git commit -m "Stories registrados: $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
