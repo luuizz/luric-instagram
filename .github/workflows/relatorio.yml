@@ -1,0 +1,49 @@
+name: Relatório de crescimento
+
+# Toda segunda às 8h (Brasília) lê alcance, salvamentos, compartilhamentos, seguidores
+# e comentários sem resposta, e grava em relatorios/. O resumo aparece na página da execução.
+on:
+  schedule:
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: 'Janela em dias'
+        required: false
+        default: '7'
+
+concurrency:
+  group: relatorio-instagram
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Gerar relatório
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          GRAPH_HOST: ${{ vars.GRAPH_HOST }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+        run: node scripts/relatorio.mjs --dias "${{ inputs.dias || '7' }}"
+      - name: Salvar relatório
+        run: |
+          git config user.name "luric-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add relatorios
+          if ! git diff --cached --quiet; then
+            git commit -m "Relatório de crescimento: $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
