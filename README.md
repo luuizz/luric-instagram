@@ -98,3 +98,7 @@ Toda segunda às 8h o workflow **Relatório de crescimento** lê da Meta o alcan
 ## Story automático
 
 Quando a variável `STORIES_AUTOMATICOS` = `sim` (Settings > Secrets and variables > Actions > Variables), cada post que sai no feed ganha um Story com a capa em destaque e a etiqueta "post novo" (imagem gerada por `scripts/story.mjs`, guardada em `stories/`). Pra pular um post: `post.json` com `{"story": false}`.
+
+## Stories do dia (interativos)
+
+`stories-do-dia/stories.json` tem um Story por dia útil (pergunta, tipo de figurinha e opções). As artes (`AAAA-MM-DD.jpg`, e a `-previa.jpg` com a figurinha simulada) são geradas por `stories-do-dia/gerar-artes.cjs` (Playwright). O painel mostra tudo em **stories.html** pra baixar no celular e postar com a figurinha.
