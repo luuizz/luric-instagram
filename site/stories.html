@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stories do dia · Luric.web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --amarelo: #FFD300; --bg: #F2F2F2; --card: #fff; --texto: #000; --linha: #D9D9D9; --suave: #6B6B6B; --ok: #1F7A3A; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0B0B0B; --card: #1A1A1A; --texto: #fff; --linha: #2C2C2C; --suave: #9A9A9A; --ok: #5BD08A; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--texto); font: 400 15px/1.5 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+  .marca { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--suave); margin: 0 0 12px; }
+  h1 { font-size: clamp(40px, 7vw, 88px); line-height: .92; letter-spacing: -.035em; font-weight: 700; margin: 0 0 12px; text-transform: lowercase; }
+  h1 span { color: var(--suave); opacity: .55; }
+  .sub { color: var(--suave); max-width: 720px; margin: 0 0 28px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .st { background: var(--card); border: 1px solid var(--linha); display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px; }
+  .st.hoje { border: 2px solid var(--amarelo); box-shadow: 0 0 0 4px #FFD30033; }
+  .st.passou { opacity: .5; }
+  .st img { width: 150px; aspect-ratio: 9/16; object-fit: cover; display: block; cursor: zoom-in; }
+  .dia { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+  .hoje .dia { color: var(--texto); font-weight: 700; }
+  .tipo { display: inline-block; background: var(--texto); color: var(--bg); font-size: 11px; font-weight: 700; padding: 2px 8px; margin: 6px 0; text-transform: uppercase; letter-spacing: .06em; }
+  ol { margin: 6px 0; padding-left: 18px; font-size: 14px; }
+  .certa { color: var(--ok); font-weight: 700; }
+  .dica { font-size: 12px; color: var(--suave); margin: 6px 0; }
+  .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .btn { background: var(--amarelo); color: #000; padding: 8px 12px; font-weight: 700; font-size: 13px; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.sec { background: transparent; color: var(--texto); border: 1px solid var(--linha); font-weight: 500; }
+  .passo { background: var(--card); border: 1px solid var(--linha); padding: 16px 20px; margin-bottom: 24px; font-size: 14px; }
+  .passo b { font-weight: 700; }
+  dialog { border: 0; padding: 0; background: transparent; }
+  dialog::backdrop { background: #000C; }
+  dialog img { max-height: 90vh; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="marca">luric.web · instagram · <a href="./">← fila de posts</a> · <a href="relatorio.html">relatório</a></p>
+  <h1>stories <span>do dia.</span></h1>
+  <p class="sub">Um Story interativo por dia útil, pra postar pelo celular. A API do Instagram não coloca figurinha, então a arte já vem com o espaço livre pra ela.</p>
+  <div class="passo"><b>Como postar (1 minuto):</b> baixe a arte do dia no celular → Instagram → novo Story → escolha a arte → toque no ícone de figurinha → escolha o tipo indicado, escreva as opções abaixo e solte a figurinha no espaço em branco, embaixo do "responde aqui ↓".</div>
+  <div class="grade" id="grade"></div>
+</div>
+<dialog id="zoom"><img id="zoomImg" alt=""></dialog>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+const nomeDia = (d) => new Date(d + 'T12:00:00-03:00').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+fetch('stories-do-dia/stories.json', { cache: 'no-store' }).then((r) => r.json()).then((lista) => {
+  const g = document.getElementById('grade');
+  g.innerHTML = lista.map((s) => {
+    const f = s.figurinha;
+    const opcoes = f.opcoes ? `<ol>${f.opcoes.map((o, i) => `<li${f.correta === i ? ' class="certa"' : ''}>${esc(o)}${f.correta === i ? ' ✓ (marque como certa)' : ''}</li>`).join('')}</ol>` : '';
+    const extra = f.emoji ? `<p style="margin:6px 0;font-size:14px">Emoji da barra: ${f.emoji}</p>` : f.pergunta && !f.opcoes ? `<p style="margin:6px 0;font-size:14px">Texto da caixinha: “${esc(f.pergunta)}”</p>` : '';
+    const cls = s.data === hoje ? 'hoje' : s.data < hoje ? 'passou' : '';
+    return `<div class="st ${cls}" id="d${s.data}">
+      <img src="stories-do-dia/${s.data}-previa.jpg" data-full="stories-do-dia/${s.data}-previa.jpg" alt="" loading="lazy">
+      <div>
+        <div class="dia">${s.data === hoje ? 'hoje · ' : ''}${nomeDia(s.data)}</div>
+        <div class="tipo">${esc(f.tipo)}</div>
+        ${opcoes}${extra}
+        <p class="dica">${esc(s.dica)}</p>
+        <div class="acoes"><a class="btn" href="stories-do-dia/${s.data}.jpg" download="story-${s.data}.jpg">baixar arte</a></div>
+      </div></div>`;
+  }).join('');
+  const alvo = document.getElementById('d' + hoje) || [...document.querySelectorAll('.st')].find((e) => !e.classList.contains('passou'));
+  if (alvo) alvo.scrollIntoView({ block: 'center' });
+  g.querySelectorAll('img').forEach((im) => im.onclick = () => { zoomImg.src = im.dataset.full; zoom.showModal(); });
+  zoom.onclick = () => zoom.close();
+});
+</script>
+</body>
+</html>
