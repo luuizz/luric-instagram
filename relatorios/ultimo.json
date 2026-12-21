@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-20T18:33:13.524Z",
+  "geradoEm": "2026-12-21T12:15:12.276Z",
   "janelaDias": 7,
   "perfil": {
     "id": "17841435258862236",
@@ -10,45 +10,42 @@
   },
   "conta": {
     "atual": {
-      "reach": 23,
-      "views": 236,
-      "accounts_engaged": 4,
-      "total_interactions": 29,
+      "reach": 25,
+      "views": 207,
+      "accounts_engaged": 5,
+      "total_interactions": 27,
       "profile_views": 5,
       "website_clicks": 0,
       "profile_links_taps": 0,
-      "likes": 29,
+      "likes": 27,
       "comments": 0,
       "saves": 0,
       "shares": 0,
       "follows_and_unfollows": null,
-      "reach_follower": 23,
+      "reach_non_follower": 1,
+      "reach_follower": 24,
       "segue_follower": 1,
       "segue_non_follower": 2
     },
     "anterior": {
-      "reach": 28,
-      "views": 206,
-      "accounts_engaged": 7,
-      "total_interactions": 22,
-      "profile_views": 8,
+      "reach": 27,
+      "views": 203,
+      "accounts_engaged": 5,
+      "total_interactions": 19,
+      "profile_views": 7,
       "website_clicks": 0,
       "profile_links_taps": 0,
-      "likes": 20,
+      "likes": 18,
       "comments": 0,
-      "saves": 2,
+      "saves": 1,
       "shares": 0,
       "follows_and_unfollows": null,
+      "reach_non_follower": 1,
       "reach_follower": 26,
-      "reach_non_follower": 2,
       "segue_follower": 0,
       "segue_non_follower": 1
     },
     "seguidoresPorDia": [
-      {
-        "dia": "2026-12-14",
-        "novos": 0
-      },
       {
         "dia": "2026-12-15",
         "novos": 0
@@ -72,6 +69,10 @@
       {
         "dia": "2026-12-20",
         "novos": 0
+      },
+      {
+        "dia": "2026-12-21",
+        "novos": 0
       }
     ]
   },
@@ -92,8 +93,8 @@
     },
     "reel": {
       "posts": 3,
-      "alcanceMedio": 13.666666666666666,
-      "notaMedia": 23.366013071895424,
+      "alcanceMedio": 14,
+      "notaMedia": 22.724987430869785,
       "salvamentos": 0,
       "compartilhamentos": 0
     }
@@ -108,8 +109,8 @@
     },
     "manha": {
       "posts": 13,
-      "alcanceMedio": 14.384615384615385,
-      "notaMedia": 31.961183612767318,
+      "alcanceMedio": 14.461538461538462,
+      "notaMedia": 31.81325461868448,
       "salvamentos": 0.15384615384615385,
       "compartilhamentos": 0
     }
@@ -239,17 +240,17 @@
       "diaSemana": "quarta-feira",
       "gancho": "Refiz esse site do zero. Olha a diferença 👀",
       "permalink": "https://www.instagram.com/reel/DhAqW7-h2eh/",
-      "reach": 12,
-      "views": 21,
+      "reach": 13,
+      "views": 22,
       "saved": 0,
       "shares": 0,
       "likes": 3,
       "comments": 0,
       "total_interactions": 3,
-      "ig_reels_avg_watch_time": 11555,
+      "ig_reels_avg_watch_time": 10958,
       "taxaSalvamento": 0,
       "taxaCompartilhamento": 0,
-      "nota": 25,
+      "nota": 23.076923076923077,
       "comentarios": 0
     },
     {
