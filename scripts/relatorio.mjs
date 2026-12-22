@@ -18,6 +18,7 @@ import path from 'node:path';
 import { RAIZ } from './posts.mjs';
 
 const args = process.argv.slice(2);
+const SO_STORIES = args.includes('--stories');
 const DIAS = Number(args.includes('--dias') ? args[args.indexOf('--dias') + 1] : 7);
 
 const TOKEN = process.env.IG_ACCESS_TOKEN;
@@ -117,6 +118,31 @@ try {
   seguidoresDia = (fc.data?.[0]?.values || []).map((v) => ({ dia: v.end_time?.slice(0, 10), novos: v.value }));
 } catch (e) {
   avisos.push(`Insights da conta: ${e.message}`);
+}
+
+// ---------- Stories no ar (a API só mostra os das últimas 24h; votos de enquete/quiz não vêm) ----------
+const stories = [];
+try {
+  const { data } = await graph(`/${IG}/stories`, { fields: 'id,media_type,timestamp,permalink' });
+  for (const st of data || []) {
+    const ins = await metricas(st.id, ['reach', 'views', 'replies', 'shares', 'total_interactions', 'follows', 'profile_visits']);
+    try {
+      const { data: nav } = await graph(`/${st.id}/insights`, { metric: 'navigation', breakdown: 'story_navigation_action_type' });
+      for (const r of nav?.[0]?.total_value?.breakdowns?.[0]?.results || []) ins['nav_' + String(r.dimension_values?.[0]).toLowerCase()] = r.value;
+    } catch (e) {
+      ins._erros = { ...(ins._erros || {}), navigation: e.message };
+    }
+    stories.push({ id: st.id, publicadoEm: st.timestamp, tipo: st.media_type, permalink: st.permalink, ...ins });
+  }
+} catch (e) {
+  avisos.push(`Stories: ${e.message}`);
+}
+if (SO_STORIES) {
+  const pasta = path.join(RAIZ, 'relatorios');
+  fs.mkdirSync(pasta, { recursive: true });
+  fs.writeFileSync(path.join(pasta, 'stories-ultimo.json'), JSON.stringify({ geradoEm: agora.toISOString(), stories, avisos }, null, 2));
+  console.log(JSON.stringify(stories, null, 2));
+  process.exit(0);
 }
 
 // ---------- Quem segue (dados agregados; a API não dá a lista) ----------
@@ -221,6 +247,7 @@ const dados = {
   perfil,
   conta: { atual: contaAtual, anterior: contaAnterior, seguidoresPorDia: seguidoresDia },
   publico,
+  stories,
   porFormato30d: porFormato,
   porHorario30d: porHorario,
   posts,
