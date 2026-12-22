@@ -1,55 +1,51 @@
 {
-  "geradoEm": "2026-12-21T20:02:09.218Z",
+  "geradoEm": "2026-12-22T10:57:32.750Z",
   "janelaDias": 7,
   "perfil": {
     "id": "17841435258862236",
-    "followers_count": 264,
+    "followers_count": 263,
     "follows_count": 94,
     "media_count": 152,
     "username": "luric.web"
   },
   "conta": {
     "atual": {
-      "reach": 66,
-      "views": 353,
+      "reach": 73,
+      "views": 359,
       "accounts_engaged": 6,
-      "total_interactions": 39,
+      "total_interactions": 33,
       "profile_views": 5,
       "website_clicks": 0,
       "profile_links_taps": 0,
-      "likes": 39,
+      "likes": 33,
       "comments": 0,
       "saves": 0,
       "shares": 0,
       "follows_and_unfollows": null,
       "reach_non_follower": 1,
-      "reach_follower": 65,
+      "reach_follower": 72,
       "segue_follower": 1,
-      "segue_non_follower": 2
+      "segue_non_follower": 1
     },
     "anterior": {
-      "reach": 27,
-      "views": 203,
+      "reach": 21,
+      "views": 187,
       "accounts_engaged": 5,
-      "total_interactions": 19,
-      "profile_views": 7,
+      "total_interactions": 20,
+      "profile_views": 8,
       "website_clicks": 0,
       "profile_links_taps": 0,
-      "likes": 18,
+      "likes": 20,
       "comments": 0,
-      "saves": 1,
+      "saves": 0,
       "shares": 0,
       "follows_and_unfollows": null,
       "reach_non_follower": 1,
-      "reach_follower": 26,
+      "reach_follower": 20,
       "segue_follower": 0,
       "segue_non_follower": 1
     },
     "seguidoresPorDia": [
-      {
-        "dia": "2026-12-15",
-        "novos": 0
-      },
       {
         "dia": "2026-12-16",
         "novos": 1
@@ -73,14 +69,272 @@
       {
         "dia": "2026-12-21",
         "novos": 0
+      },
+      {
+        "dia": "2026-12-22",
+        "novos": 0
+      }
+    ]
+  },
+  "publico": {
+    "city": [
+      {
+        "valor": "São Paulo, São Paulo (state)",
+        "contas": 56
+      },
+      {
+        "valor": "Santo André, São Paulo (state)",
+        "contas": 17
+      },
+      {
+        "valor": "Rio de Janeiro, Rio de Janeiro (state)",
+        "contas": 8
+      },
+      {
+        "valor": "São Bernardo do Campo, São Paulo (state)",
+        "contas": 5
+      },
+      {
+        "valor": "Guarulhos, São Paulo (state)",
+        "contas": 4
+      },
+      {
+        "valor": "Sorocaba, São Paulo (state)",
+        "contas": 4
+      },
+      {
+        "valor": "Fortaleza, Ceará",
+        "contas": 4
+      },
+      {
+        "valor": "Goiânia, Goiás",
+        "contas": 4
+      },
+      {
+        "valor": "Florianópolis, Santa Catarina",
+        "contas": 4
+      },
+      {
+        "valor": "Diadema, São Paulo (state)",
+        "contas": 4
+      },
+      {
+        "valor": "Belo Horizonte, Minas Gerais",
+        "contas": 4
+      },
+      {
+        "valor": "São José dos Campos, São Paulo (state)",
+        "contas": 3
+      },
+      {
+        "valor": "Osasco, São Paulo (state)",
+        "contas": 3
+      },
+      {
+        "valor": "Juiz de Fora, Minas Gerais",
+        "contas": 3
+      },
+      {
+        "valor": "Curitiba, Paraná",
+        "contas": 3
+      },
+      {
+        "valor": "Bragança Paulista, São Paulo (state)",
+        "contas": 2
+      },
+      {
+        "valor": "Palhoça, Santa Catarina",
+        "contas": 2
+      },
+      {
+        "valor": "Ceilândia, Federal District",
+        "contas": 2
+      },
+      {
+        "valor": "Brasília, Federal District",
+        "contas": 2
+      },
+      {
+        "valor": "Caruaru, Pernambuco",
+        "contas": 2
+      },
+      {
+        "valor": "Niterói, Rio de Janeiro (state)",
+        "contas": 2
+      },
+      {
+        "valor": "Salvador, Bahia",
+        "contas": 2
+      },
+      {
+        "valor": "Moji-Mirim, São Paulo (state)",
+        "contas": 2
+      },
+      {
+        "valor": "Caraguatatuba, São Paulo (state)",
+        "contas": 2
+      },
+      {
+        "valor": "Botucatu, São Paulo (state)",
+        "contas": 2
+      },
+      {
+        "valor": "Maringá, Paraná",
+        "contas": 2
+      },
+      {
+        "valor": "Campinas, São Paulo (state)",
+        "contas": 2
+      },
+      {
+        "valor": "Sumaré, São Paulo (state)",
+        "contas": 2
+      },
+      {
+        "valor": "São Leopoldo, Rio Grande do Sul",
+        "contas": 1
+      },
+      {
+        "valor": "Ribeirão Prêto, São Paulo (state)",
+        "contas": 1
+      },
+      {
+        "valor": "Atibaia, São Paulo (state)",
+        "contas": 1
+      },
+      {
+        "valor": "Santa Cruz das Palmeiras, São Paulo (state)",
+        "contas": 1
+      },
+      {
+        "valor": "Penafiel, Porto District",
+        "contas": 1
+      },
+      {
+        "valor": "Rio Branco, Acre (state)",
+        "contas": 1
+      },
+      {
+        "valor": "Dublin, Dublin",
+        "contas": 1
+      },
+      {
+        "valor": "Rio Grande, Rio Grande do Sul",
+        "contas": 1
+      },
+      {
+        "valor": "Varginha, Minas Gerais",
+        "contas": 1
+      },
+      {
+        "valor": "Sobradinho, Federal District",
+        "contas": 1
+      },
+      {
+        "valor": "Nova Aurora, Paraná",
+        "contas": 1
+      },
+      {
+        "valor": "Funchal, Madeira",
+        "contas": 1
+      },
+      {
+        "valor": "Pirassununga, São Paulo (state)",
+        "contas": 1
+      },
+      {
+        "valor": "Ilhéus, Bahia",
+        "contas": 1
+      },
+      {
+        "valor": "Orlando, Florida",
+        "contas": 1
+      },
+      {
+        "valor": "Joinville, Santa Catarina",
+        "contas": 1
+      },
+      {
+        "valor": "Frederico Westphalen, Rio Grande do Sul",
+        "contas": 1
+      }
+    ],
+    "country": [
+      {
+        "valor": "BR",
+        "contas": 251
+      },
+      {
+        "valor": "PT",
+        "contas": 4
+      },
+      {
+        "valor": "IN",
+        "contas": 2
+      },
+      {
+        "valor": "BD",
+        "contas": 1
+      },
+      {
+        "valor": "DZ",
+        "contas": 1
+      },
+      {
+        "valor": "IE",
+        "contas": 1
+      },
+      {
+        "valor": "US",
+        "contas": 1
+      }
+    ],
+    "age": [
+      {
+        "valor": "25-34",
+        "contas": 129
+      },
+      {
+        "valor": "35-44",
+        "contas": 65
+      },
+      {
+        "valor": "45-54",
+        "contas": 23
+      },
+      {
+        "valor": "18-24",
+        "contas": 20
+      },
+      {
+        "valor": "55-64",
+        "contas": 13
+      },
+      {
+        "valor": "65+",
+        "contas": 11
+      }
+    ],
+    "gender": [
+      {
+        "valor": "M",
+        "contas": 143
+      },
+      {
+        "valor": "F",
+        "contas": 89
+      },
+      {
+        "valor": "U",
+        "contas": 29
       }
     ]
   },
   "porFormato30d": {
     "estatico": {
       "posts": 11,
-      "alcanceMedio": 12,
-      "notaMedia": 32.35098235098234,
+      "alcanceMedio": 12.818181818181818,
+      "notaMedia": 29.83032119395755,
       "salvamentos": 0,
       "compartilhamentos": 0
     },
@@ -102,15 +356,15 @@
   "porHorario30d": {
     "tarde": {
       "posts": 5,
-      "alcanceMedio": 11.8,
-      "notaMedia": 28.87254901960784,
+      "alcanceMedio": 13,
+      "notaMedia": 25.372549019607842,
       "salvamentos": 0,
       "compartilhamentos": 0
     },
     "manha": {
       "posts": 14,
-      "alcanceMedio": 14.071428571428571,
-      "notaMedia": 32.10040309830225,
+      "alcanceMedio": 14.285714285714286,
+      "notaMedia": 31.36988361778277,
       "salvamentos": 0.14285714285714285,
       "compartilhamentos": 0
     }
@@ -125,8 +379,8 @@
       "diaSemana": "segunda-feira",
       "gancho": "E sumiu… mas a venda ainda não acabou. 🛒",
       "permalink": "https://www.instagram.com/p/DhN9zeSlg9v/",
-      "reach": 8,
-      "views": 21,
+      "reach": 12,
+      "views": 24,
       "saved": 0,
       "shares": 0,
       "likes": 3,
@@ -136,7 +390,7 @@
       "profile_visits": 0,
       "taxaSalvamento": 0,
       "taxaCompartilhamento": 0,
-      "nota": 37.5,
+      "nota": 25,
       "comentarios": 0
     },
     {
@@ -148,8 +402,8 @@
       "diaSemana": "segunda-feira",
       "gancho": "A equipe descansa, mas o seu site não precisa parar. Aviso importante pra quem está planejando um site novo 👇",
       "permalink": "https://www.instagram.com/p/DhNiVMdoAZB/",
-      "reach": 8,
-      "views": 21,
+      "reach": 11,
+      "views": 26,
       "saved": 0,
       "shares": 0,
       "likes": 3,
@@ -159,7 +413,7 @@
       "profile_visits": 0,
       "taxaSalvamento": 0,
       "taxaCompartilhamento": 0,
-      "nota": 37.5,
+      "nota": 27.27272727272727,
       "comentarios": 0
     },
     {
@@ -171,8 +425,8 @@
       "diaSemana": "sexta-feira",
       "gancho": "Adivinhou? 123456. 🔓",
       "permalink": "https://www.instagram.com/p/DhGPb3FjBDo/",
-      "reach": 10,
-      "views": 14,
+      "reach": 12,
+      "views": 16,
       "saved": 0,
       "shares": 0,
       "likes": 3,
@@ -182,7 +436,7 @@
       "profile_visits": 0,
       "taxaSalvamento": 0,
       "taxaCompartilhamento": 0,
-      "nota": 30,
+      "nota": 25,
       "comentarios": 0
     },
     {
@@ -218,7 +472,7 @@
       "gancho": "Você digita o endereço, aperta enter e o site aparece. Parece mágica, mas por trás tem 4 passos acontecendo em menos de ",
       "permalink": "https://www.instagram.com/p/DhDq9dsipkE/",
       "reach": 15,
-      "views": 29,
+      "views": 32,
       "saved": 0,
       "shares": 0,
       "likes": 3,
