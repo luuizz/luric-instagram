@@ -72,7 +72,9 @@ jobs:
       # (Settings > Secrets and variables > Actions > Variables).
       - name: Story do post novo
         id: story
-        if: vars.STORIES_AUTOMATICOS == 'sim' && !inputs.simular && !inputs.validar
+        # DESLIGADO em 22/12/2026 a pedido do Luiz: a API não põe link no Story, então ele não leva pro post.
+        # Pra religar, troque false por true.
+        if: false && vars.STORIES_AUTOMATICOS == 'sim' && !inputs.simular && !inputs.validar
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
