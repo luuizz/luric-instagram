@@ -1,8 +1,8 @@
-Pode tirar o cartaz do poste. 👋
+E o seu cliente recebe no ar o mesmo site que aprovou no layout. 🤝
 
-Este post é pra quem cria: agências, estúdios e designers que entregam layout bonito e depois precisam de alguém pra transformar aquilo em site de verdade.
+Este post é pra agências, estúdios e designers: a Luric.web desenvolve sites a partir do layout de vocês.
 
-A Luric.web desenvolve a partir do layout que você já fez. Você cuida da criação, a gente cuida do código. 🟡
+Você fecha o projeto com o seu cliente e cuida da criação. A gente entra com o código e entrega o site funcionando. 🟡
 
 Como funciona a parceria 👇
 
