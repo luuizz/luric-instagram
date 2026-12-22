@@ -119,6 +119,21 @@ try {
   avisos.push(`Insights da conta: ${e.message}`);
 }
 
+// ---------- Quem segue (dados agregados; a API não dá a lista) ----------
+const publico = {};
+for (const b of ['city', 'country', 'age', 'gender']) {
+  for (const extra of [{}, { timeframe: 'this_month' }]) {
+    try {
+      const { data } = await graph(`/${IG}/insights`, { metric: 'follower_demographics', period: 'lifetime', metric_type: 'total_value', breakdown: b, ...extra });
+      const res = data?.[0]?.total_value?.breakdowns?.[0]?.results || [];
+      publico[b] = res.map((r) => ({ valor: r.dimension_values?.join(' / '), contas: r.value })).sort((x, y) => y.contas - x.contas);
+      break;
+    } catch (e) {
+      publico._erros = { ...(publico._erros || {}), [b]: e.message };
+    }
+  }
+}
+
 // ---------- Posts ----------
 const publicados = JSON.parse(fs.readFileSync(path.join(RAIZ, 'publicados.json'), 'utf8'));
 const pastaPorMedia = Object.fromEntries(Object.entries(publicados).map(([pasta, v]) => [v.mediaId, pasta]));
@@ -205,6 +220,7 @@ const dados = {
   janelaDias: DIAS,
   perfil,
   conta: { atual: contaAtual, anterior: contaAnterior, seguidoresPorDia: seguidoresDia },
+  publico,
   porFormato30d: porFormato,
   porHorario30d: porHorario,
   posts,
@@ -227,6 +243,14 @@ L.push(`- Visitas ao perfil: ${n(contaAtual.profile_views)} · cliques no link: 
 if (contaAtual.segue_follower != null || contaAtual.segue_non_follower != null)
   L.push(`- Novos seguidores: ${n(contaAtual.segue_follower)} · deixaram de seguir: ${n(contaAtual.segue_non_follower)}`);
 L.push('');
+if (publico.city || publico.age) {
+  const top = (l, n = 5) => (l || []).slice(0, n).map((r) => `${r.valor} (${r.contas})`).join(' · ') || '–';
+  L.push('## Quem segue', '');
+  L.push(`- Cidades: ${top(publico.city)}`);
+  L.push(`- Idade: ${top(publico.age, 7)}`);
+  L.push(`- Gênero: ${top(publico.gender)}`);
+  L.push('');
+}
 L.push(`## Posts da semana (${daJanela.length})`, '');
 L.push('| Post | Formato | Alcance | Salv. | Compart. | Seguiram | Nota |', '|---|---|---|---|---|---|---|');
 for (const p of ranking)
