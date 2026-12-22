@@ -1,0 +1,40 @@
+{
+  "geradoEm": "2026-12-22T21:37:54.136Z",
+  "stories": [
+    {
+      "id": "18159495568542829",
+      "publicadoEm": "2026-12-22T19:03:53+0000",
+      "tipo": "IMAGE",
+      "permalink": "https://www.instagram.com/stories/luric.web/4057957341616975931",
+      "reach": 23,
+      "views": 30,
+      "replies": 0,
+      "shares": 0,
+      "total_interactions": 1,
+      "follows": 0,
+      "profile_visits": 0,
+      "nav_tap_exit": 1,
+      "nav_swipe_forward": 1,
+      "nav_tap_forward": 21,
+      "nav_tap_back": 3
+    },
+    {
+      "id": "17964991548272474",
+      "publicadoEm": "2026-12-22T13:03:37+0000",
+      "tipo": "IMAGE",
+      "permalink": "https://www.instagram.com/stories/luric.web/4057775945624176638",
+      "reach": 39,
+      "views": 52,
+      "replies": 0,
+      "shares": 0,
+      "total_interactions": 4,
+      "follows": 0,
+      "profile_visits": 1,
+      "nav_tap_back": 1,
+      "nav_tap_exit": 8,
+      "nav_tap_forward": 30,
+      "nav_swipe_forward": 3
+    }
+  ],
+  "avisos": []
+}
