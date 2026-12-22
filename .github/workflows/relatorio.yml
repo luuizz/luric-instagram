@@ -11,6 +11,10 @@ on:
         description: 'Janela em dias'
         required: false
         default: '7'
+      stories:
+        description: 'Só os Stories no ar agora (não gera o relatório da semana)'
+        type: boolean
+        default: false
 
 concurrency:
   group: relatorio-instagram
@@ -36,7 +40,7 @@ jobs:
           IG_USER_ID: ${{ vars.IG_USER_ID }}
           GRAPH_HOST: ${{ vars.GRAPH_HOST }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
-        run: node scripts/relatorio.mjs --dias "${{ inputs.dias || '7' }}"
+        run: node scripts/relatorio.mjs --dias "${{ inputs.dias || '7' }}" ${{ inputs.stories && '--stories' || '' }}
       - name: Salvar relatório
         run: |
           git config user.name "luric-bot"
