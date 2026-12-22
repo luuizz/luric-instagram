@@ -1,29 +1,29 @@
 E o seu cliente recebe no ar o mesmo site que aprovou no layout. 🤝
 
-Este post é pra agências, estúdios e designers: a Luric.web desenvolve sites a partir do layout de vocês.
+Este post é pra agências, estúdios e designers: a Luric.web desenvolve sites a partir do layout de vocês. Você cuida da criação, a gente entra com o código. 🟡
 
-Você fecha o projeto com o seu cliente e cuida da criação. A gente entra com o código e entrega o site funcionando. 🟡
+Pra parceria funcionar bem pra todo mundo, a gente trabalha assim 👇
 
-Como funciona a parceria 👇
+1️⃣ O layout chega completo
+Com a versão de celular e os textos finais. Assim ninguém precisa adivinhar nada no meio do caminho, e o site sai fiel ao que você desenhou.
 
-1️⃣ Você manda o layout
-Pode ser o projeto fechado ou ainda em andamento. A gente olha tela por tela e já avisa o que precisa ser definido: versão do celular, menu aberto, mensagem de erro do formulário.
+2️⃣ O prazo vem depois do layout
+A gente olha tela por tela e te passa o prazo do desenvolvimento. Só então você combina a data com o seu cliente, com segurança pra cumprir.
 
-2️⃣ A proposta vai por escrito
-O que está incluso, preço e prazo, tudo documentado. Assim você passa o valor pro seu cliente sabendo exatamente o que vai receber.
+3️⃣ A conversa com o cliente é sua
+Você conhece o projeto e a história dele. Por isso, a agência acompanha, aprova as etapas e responde pelo cliente, sempre por escrito.
 
-3️⃣ A gente desenvolve
-Laravel quando o projeto pede um sistema sob medida, WordPress quando a ideia é publicar mais rápido. Sempre pensando no celular e no carregamento.
+4️⃣ Tudo o que está incluso fica na proposta
+Desenvolvimento, preço e prazo, documentados. Publicação do site, segurança e correções extras também entram, quando estiverem combinadas ali.
 
-4️⃣ Pente fino antes da entrega
-Colocamos o site do lado do layout e conferimos espaçamento, fonte, cor e comportamento. O que saiu diferente, a gente ajusta.
+🛠 E do nosso lado?
 
-5️⃣ Entrega com orientação
-Documentação e um vídeo mostrando o site e como usar o painel. Seu cliente recebe tudo explicado.
+✅ Laravel pra projeto sob medida, WordPress pra publicar mais rápido
+✅ Site pensado pro celular e pra carregar rápido
+✅ Pente fino com o site do lado do layout: espaçamento, fonte, cor e comportamento
+✅ Documentação e vídeo mostrando como usar o painel
 
-🤝 E quem fala com o cliente final? Isso a gente combina antes de começar, do jeito que fizer sentido pra você.
-
-💬 Agora conta aqui: qual foi a maior diferença que você já viu entre o layout aprovado e o site no ar?
+💬 Agora conta aqui: o que mais faz diferença pra você numa parceria entre design e desenvolvimento?
 
 👉 Tem um layout pronto esperando virar site? Chama a gente pelo link na bio.
 
