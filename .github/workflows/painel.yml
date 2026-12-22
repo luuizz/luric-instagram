@@ -37,8 +37,7 @@ jobs:
       - name: Montar site
         run: |
           node scripts/fila.mjs
-          mkdir -p _site
-          cp -r site/. _site/
+          node scripts/montar.mjs
           cp -r stories-do-dia _site/stories-do-dia
           cp -r posts _site/posts
           cp publicados.json _site/
