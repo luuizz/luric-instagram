@@ -33,17 +33,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      # Pega a main mais recente na hora em que o job roda (não o commit do disparo),
-      # pra enxergar o publicados.json atualizado por uma execução anterior e não publicar 2x.
+      # Pega o estado mais recente da branch na hora em que o job roda (não o commit do disparo),
+      # pra enxergar o publicados.json atualizado por uma execução anterior.
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
+      # O próprio script grava o publicados.json na main (scripts/registro.mjs), logo depois de publicar.
       - name: Publicar
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
           GRAPH_HOST: ${{ vars.GRAPH_HOST }}
@@ -55,18 +57,6 @@ jobs:
           if [ "${{ inputs.simular }}" = "true" ]; then ARGS="$ARGS --simular"; fi
           if [ "${{ inputs.validar }}" = "true" ]; then ARGS="$ARGS --validar"; fi
           node scripts/publicar.mjs $ARGS
-
-      - name: Registrar publicados
-        if: always()
-        run: |
-          if ! git diff --quiet publicados.json; then
-            git config user.name "luric-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add publicados.json
-            git commit -m "Publicado no Instagram: $(date -u +%Y-%m-%d)"
-            git pull --rebase
-            git push
-          fi
 
       # Story divulgando o post que acabou de sair. Liga com a variável STORIES_AUTOMATICOS = sim
       # (Settings > Secrets and variables > Actions > Variables).
@@ -81,6 +71,7 @@ jobs:
           GRAPH_HOST: ${{ vars.GRAPH_HOST }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
         run: |
+          git fetch -q --depth=1 origin main && git reset -q --hard origin/main
           if ! node -e "const p=require('./publicados.json');process.exit(Object.values(p).some(v=>!v.story&&Date.now()-new Date(v.publicadoEm)<12*36e5)?0:1)"; then
             echo "Nenhum post novo pra divulgar."; exit 0
           fi
