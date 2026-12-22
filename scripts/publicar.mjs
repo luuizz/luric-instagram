@@ -13,11 +13,13 @@
 //   IG_USER_ID       (variable) id da conta do Instagram (padrão: @luric.web)
 //   GRAPH_HOST       (variable) graph.facebook.com (padrão) ou graph.instagram.com
 //   GRAPH_VERSION    (variable) padrão v21.0
+//   GITHUB_TOKEN     (automático) grava o registro e a reserva do post na main
 //   MEDIA_BASE_URL   (variable) opcional; por padrão usa jsDelivr apontando pro commit atual
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { listarPosts, lerPost, RAIZ, ehVideo } from './posts.mjs';
+import { temAcesso, lerPublicados, registrar, reservar, liberar } from './registro.mjs';
 
 const args = process.argv.slice(2);
 const MODO_VERIFICAR = args.includes('--verificar');
@@ -43,10 +45,18 @@ function salvarResumo() {
   }
 }
 
+const normalizar = (t) => (t || '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+// O começo basta: o "npm run verificar" garante que duas legendas não começam iguais.
+const assinatura = (legenda) => normalizar(legenda).slice(0, 100);
+
 // ---------- Modo verificar ----------
 if (MODO_VERIFICAR) {
   let comErro = 0;
+  const inicios = new Map();
   for (const p of listarPosts()) {
+    const inicio = assinatura(p.legenda);
+    if (inicio && inicios.has(inicio)) p.erros.push(`legenda começa igual à de ${inicios.get(inicio)} (o robô acharia que já saiu)`);
+    inicios.set(inicio, p.id);
     const quando = p.quando.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
     const status = publicados[p.id] ? 'publicado' : p.pausado ? 'pausado' : 'na fila';
     if (p.erros.length) {
@@ -133,7 +143,19 @@ async function urlPublica(post, arquivo) {
   throw new Error(`Mídia não está pública: ${falhas.join(' | ')}`);
 }
 
-async function publicar(post, igUserId) {
+// ---------- Já está no Instagram? ----------
+/** Procura o post entre os últimos 50 do perfil, pela legenda. */
+async function acharNoInstagram(post, igUserId) {
+  const { data } = await graph('GET', `/${igUserId}/media`, { fields: 'id,caption,permalink,timestamp', limit: '50' });
+  if (!Array.isArray(data)) throw new Error('a Meta não devolveu a lista de posts do perfil');
+  // do mais antigo pro mais novo: se houver cópia, vale a original
+  const achado = data.reverse().find((m) => assinatura(m.caption) === assinatura(post.legenda));
+  if (!achado) return null;
+  return { mediaId: achado.id, permalink: achado.permalink || '', publicadoEm: new Date(achado.timestamp).toISOString() };
+}
+
+/** Prepara a mídia na Meta. Nada aparece no perfil até o media_publish. */
+async function prepararContainer(post, igUserId) {
   const urls = [];
   for (const m of post.midias) urls.push(await urlPublica(post, m));
 
@@ -168,14 +190,62 @@ async function publicar(post, igUserId) {
     throw new Error(`tipo desconhecido: ${post.tipo}`);
   }
 
-  if (MODO_VALIDAR) return { validado: true };
+  return containerId;
+}
 
+async function publicarContainer(containerId, igUserId) {
   const { id: mediaId } = await graph('POST', `/${igUserId}/media_publish`, { creation_id: containerId });
   let permalink = '';
   try {
     ({ permalink } = await graph('GET', `/${mediaId}`, { fields: 'permalink' }));
   } catch {}
-  return { mediaId, permalink };
+  return { mediaId, permalink, publicadoEm: new Date().toISOString() };
+}
+
+/**
+ * Publica uma vez só: reserva o post, confere o registro e o próprio Instagram, e só então publica.
+ * Se não der pra conferir, não publica (a próxima execução tenta de novo).
+ */
+async function publicarUmaVez(post, igUserId) {
+  const reserva = await reservar(post.id);
+  if (!reserva) {
+    // Alguém reservou e ainda não registrou: ou está publicando agora, ou parou no meio.
+    const existente = await acharNoInstagram(post, igUserId);
+    if (!existente) throw new Error('outra execução está com este post; não publiquei pra não duplicar');
+    await registrar(post.id, { ...existente, tipo: post.tipo });
+    return { ...existente, jaEstava: true };
+  }
+
+  let soltar = true;
+  try {
+    const registrado = (await lerPublicados())[post.id];
+    if (registrado) return { ...registrado, jaEstava: true };
+
+    let r = await acharNoInstagram(post, igUserId);
+    if (r) {
+      r.jaEstava = true;
+    } else {
+      const containerId = await prepararContainer(post, igUserId);
+      // Daqui pra frente o post pode ter saído mesmo com erro: a reserva só é solta depois do registro.
+      soltar = false;
+      try {
+        r = await publicarContainer(containerId, igUserId);
+      } catch (e) {
+        await esperar(Number(process.env.ESPERA_CONFERIR_MS || 20000));
+        r = await acharNoInstagram(post, igUserId);
+        if (!r) throw e;
+      }
+    }
+    const { jaEstava, ...entrada } = r;
+    soltar = false;
+    await registrar(post.id, { ...entrada, tipo: post.tipo }).catch((e) => {
+      throw new Error(`está no Instagram (${r.permalink}), mas o registro falhou: ${e.message}`);
+    });
+    soltar = true;
+    return r;
+  } finally {
+    if (soltar) await liberar(reserva);
+  }
 }
 
 // ---------- Execução ----------
@@ -207,11 +277,17 @@ if (!TOKEN && !MODO_SIMULAR) {
   process.exit(1);
 }
 
+if (!MODO_SIMULAR && !MODO_VALIDAR && !temAcesso()) {
+  log('✖ Falta o GITHUB_TOKEN: sem ele não dá pra garantir que o post não saia duas vezes.');
+  salvarResumo();
+  process.exit(1);
+}
+
 const igUserId = process.env.IG_USER_ID || IG_USER_ID_PADRAO;
 
 let falhas = 0;
 for (const post of candidatos) {
-  if (publicados[post.id] && POST_FORCADO && !MODO_VALIDAR) {
+  if (publicados[post.id] && POST_FORCADO && !MODO_VALIDAR && !MODO_SIMULAR) {
     log(`✖ ${post.id} já foi publicado em ${publicados[post.id].publicadoEm}. Apague a entrada em publicados.json pra publicar de novo.`);
     falhas++;
     continue;
@@ -223,6 +299,18 @@ for (const post of candidatos) {
   }
   if (MODO_SIMULAR) {
     try {
+      // Testa de verdade a reserva e a leitura do registro (cria e apaga a tag), sem publicar.
+      if (temAcesso()) {
+        const reserva = await reservar(post.id);
+        if (reserva) await liberar(reserva);
+        const registrado = Boolean((await lerPublicados())[post.id]);
+        log(`(simulação) ${post.id}: reserva ${reserva ? 'ok' : 'ocupada por outra execução'} · ${registrado ? 'já consta' : 'não consta'} no registro`);
+      }
+      const existente = TOKEN && (await acharNoInstagram(post, igUserId));
+      if (existente) {
+        log(`(simulação) ${post.id} já está no Instagram, não publicaria de novo: ${existente.permalink} (media ${existente.mediaId})`);
+        continue;
+      }
       const urls = [];
       for (const m of post.midias) urls.push(await urlPublica(post, m));
       log(`(simulação) publicaria ${post.id} · ${post.tipo} · mídias ok em ${new URL(urls[0]).host}`);
@@ -234,14 +322,13 @@ for (const post of candidatos) {
   }
   try {
     log(`→ ${MODO_VALIDAR ? 'Validando' : 'Publicando'} ${post.id} (${post.tipo})...`);
-    const r = await publicar(post, igUserId);
-    if (r.validado) {
+    if (MODO_VALIDAR) {
+      await prepararContainer(post, igUserId);
       log(`✔ ${post.id} aceito pela Meta (não publicado)`);
       continue;
     }
-    publicados[post.id] = { ...r, tipo: post.tipo, publicadoEm: new Date().toISOString() };
-    fs.writeFileSync(ARQ_PUBLICADOS, JSON.stringify(publicados, null, 2) + '\n');
-    log(`✔ ${post.id} publicado ${r.permalink || `(media ${r.mediaId})`}`);
+    const r = await publicarUmaVez(post, igUserId);
+    log(`✔ ${post.id} ${r.jaEstava ? 'já estava no Instagram, não publiquei de novo:' : 'publicado'} ${r.permalink || `(media ${r.mediaId})`}`);
   } catch (e) {
     falhas++;
     log(`✖ ${post.id}: ${e.message}`);

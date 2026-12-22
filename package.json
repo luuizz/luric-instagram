@@ -7,7 +7,8 @@
   "scripts": {
     "preparar": "node scripts/preparar.mjs",
     "verificar": "node scripts/publicar.mjs --verificar",
-    "publicar": "node scripts/publicar.mjs"
+    "publicar": "node scripts/publicar.mjs",
+    "test": "node --test testes/duplicado.test.mjs"
   },
   "dependencies": {
     "sharp": "^0.33.5"

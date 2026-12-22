@@ -48,7 +48,17 @@ No GitHub, em **Actions > Publicar no Instagram > Run workflow** dá pra:
 - publicar um post na hora (campo `post`, ex.: `2027-01-05-carrossel`);
 - marcar **simular** pra ver o que sairia sem publicar.
 
-Pra republicar um post, apague a entrada dele em `publicados.json`.
+Pra republicar um post, apague ele no Instagram **e** a entrada dele em `publicados.json`.
+
+## Como o robô evita post duplicado
+
+Antes de publicar, `scripts/publicar.mjs` passa por três travas:
+
+1. **Reserva**: cria uma tag `publicando/<post>--1` no repositório. O GitHub só aceita uma, então duas execuções ao mesmo tempo não publicam o mesmo post. A tag some depois do registro; se a execução morrer no meio, vence em 45 minutos.
+2. **Registro**: relê o `publicados.json` direto da main.
+3. **Instagram**: procura a legenda nos últimos 50 posts do perfil. Se já está lá, só anota no registro.
+
+Se alguma conferência falhar, ele não publica e a próxima execução tenta de novo. O registro é gravado pela API do GitHub logo após publicar, então um merge no mesmo minuto não atrapalha. `npm test` simula esses casos sem chamar a Meta.
 
 ---
 
