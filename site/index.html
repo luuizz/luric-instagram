@@ -2,57 +2,43 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Fila de posts · Luric.web</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icones/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luric.web">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css">
 <style>
-  :root {
-    --amarelo: #FFD300;
-    --preto: #000;
-    --offwhite: #F2F2F2;
-    --grafite: #454545;
-    --branco: #fff;
-    --linha: #D9D9D9;
-    --suave: #6B6B6B;
-    --ok: #1F7A3A;
-    --erro: #C62828;
-    --bg: var(--offwhite);
-    --card: var(--branco);
-    --texto: var(--preto);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0B0B0B; --card: #1A1A1A; --texto: #fff; --linha: #2C2C2C; --suave: #9A9A9A; --ok: #5BD08A; --erro: #FF7A7A;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { background: var(--bg); color: var(--texto); font: 400 15px/1.5 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  button { font: inherit; color: inherit; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
-
-  header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
-  .marca { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--suave); margin: 0 0 12px; }
-  h1 { font-size: clamp(40px, 7vw, 88px); line-height: .92; letter-spacing: -.035em; font-weight: 700; margin: 0; text-transform: lowercase; }
-  h1 span { color: var(--suave); opacity: .55; }
-
-  .proximo { background: var(--preto); color: #fff; padding: 18px 22px; min-width: 280px; display: flex; gap: 16px; align-items: center; cursor: pointer; border: 0; text-align: left; }
-  .proximo .rot { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--amarelo); }
-  .proximo strong { display: block; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; }
-  .proximo small { color: #BDBDBD; }
-  .proximo img, .proximo .ph { width: 56px; height: 70px; object-fit: cover; flex: none; background: #222; }
-
-  .resumo { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--card); border: 1px solid var(--linha); font-size: 13px; }
-  .chip b { font-weight: 700; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .marca { font-size: 12px; letter-spacing: .06em; color: var(--suave); margin: 0; }
   .d-fila { background: var(--amarelo); outline: 1px solid #00000033; }
   .d-ok { background: var(--ok); }
   .d-erro { background: var(--erro); }
   .d-pausa { background: var(--suave); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--card); border: 1px solid var(--linha); font-size: 13px; }
+
+  .topo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; margin: 28px 0 40px; }
+  .proximo { background: #000; color: #fff; padding: 20px; display: flex; gap: 22px; align-items: stretch; cursor: pointer; border: 0; text-align: left; clip-path: var(--chanfro); min-width: 0; }
+  .proximo .capa { width: 128px; height: 160px; object-fit: cover; flex: none; background: #222; }
+  .proximo .txt { display: flex; flex-direction: column; min-width: 0; }
+  .proximo .rot { font-size: 13px; font-weight: 700; color: var(--amarelo); }
+  .proximo strong { font-size: 24px; line-height: 1.15; letter-spacing: -.02em; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .proximo small { color: #BDBDBD; font-size: 13px; margin-top: auto; padding-top: 8px; }
+  @media (prefers-color-scheme: dark) { .proximo { background: var(--card); } }
+  .resumo { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--linha); border: 1px solid var(--linha); }
+  .num-card { background: var(--card); padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; }
+  .num-card b { font-size: 44px; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .num-card span { font-size: 13px; color: var(--suave); display: flex; align-items: center; gap: 7px; }
 
   .barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
   .mes { font-size: 28px; font-weight: 700; letter-spacing: -.02em; text-transform: lowercase; margin: 0; }
@@ -61,7 +47,8 @@
   .nav button:hover { background: var(--amarelo); color: #000; border-color: var(--amarelo); }
   .nav button.hoje { width: auto; padding: 0 14px; font-size: 13px; }
 
-  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--linha); border: 1px solid var(--linha); }
+  .cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) repeat(2, minmax(0, .45fr)); gap: 1px; background: var(--linha); border: 1px solid var(--linha); }
+  .cal.fds { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .cal .dow { background: var(--bg); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); padding: 8px 10px; }
   .dia { background: var(--card); min-height: 150px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
   .dia.fora { background: var(--bg); }
@@ -79,15 +66,24 @@
   .status { font-size: 11px; display: inline-flex; align-items: center; gap: 5px; }
   .s-ok { color: var(--ok); } .s-erro { color: var(--erro); } .s-pausa { color: var(--suave); }
 
+  @media (max-width: 1140px) { .dia { padding: 6px; } .post { gap: 6px; padding: 5px; } .post .thumb { width: 36px; height: 45px; } .post .tipo { letter-spacing: 0; } }
+
   .lista { display: none; }
   @media (max-width: 760px) {
-    .wrap { padding: 24px 16px 64px; }
     .cal { display: none; }
     .lista { display: flex; flex-direction: column; gap: 10px; }
     .lista .grupo { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); margin: 14px 0 0; }
     .lista .post { background: var(--card); padding: 10px; gap: 12px; }
     .lista .post .thumb { width: 64px; height: 80px; }
-    .proximo { width: 100%; min-width: 0; }
+    .topo { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 20px 0 32px; }
+    .proximo { padding: 16px; gap: 16px; }
+    .proximo .capa { width: 96px; height: 120px; }
+    .proximo strong { font-size: 19px; margin-top: 4px; }
+    .num-card { padding: 12px 16px; }
+    .num-card b { font-size: 32px; }
+    .lista summary { cursor: pointer; padding: 12px 14px; border: 1px solid var(--linha); font-size: 14px; }
+    .lista details[open] summary { margin-bottom: 10px; }
+    .lista details > .post { margin-bottom: 10px; }
     .mes { font-size: 22px; }
   }
 
@@ -133,16 +129,13 @@
 </style>
 </head>
 <body>
+<script src="painel.js"></script>
 <div class="wrap">
-  <header class="top">
-    <div>
-      <p class="marca">luric.web · instagram · <a href="relatorio.html" style="color:inherit">relatório de crescimento →</a> · <a href="stories.html" style="color:inherit">stories do dia →</a></p>
-      <h1>fila de posts <span>do robô.</span></h1>
-    </div>
+  <h1>fila de posts <span>do robô.</span></h1>
+  <div class="topo">
     <button class="proximo" id="proximo" hidden></button>
-  </header>
-
-  <div class="resumo" id="resumo"></div>
+    <div class="resumo" id="resumo"></div>
+  </div>
 
   <div class="barra">
     <h2 class="mes" id="mes"></h2>
@@ -226,7 +219,7 @@
       ['d-ok', c.ok, 'publicados'],
       c.erro ? ['d-erro', c.erro, 'com problema'] : null,
       c.pausa ? ['d-pausa', c.pausa, 'pausados'] : null,
-    ].filter(Boolean).map(([d, n, t]) => `<span class="chip"><i class="dot ${d}"></i><b>${n}</b> ${t}</span>`).join('');
+    ].filter(Boolean).map(([d, n, t]) => `<div class="num-card"><b>${n}</b><span><i class="dot ${d}"></i>${t}</span></div>`).join('');
 
     const prox = posts.find((p) => status(p).k === 'fila' && new Date(p.quando) > new Date());
     const el = $('proximo');
@@ -236,10 +229,10 @@
     const [y, m, d] = prox.data.split('-');
     el.hidden = false;
     el.dataset.id = prox.id;
-    el.innerHTML = `${prox.capa ? `<img src="${esc(prox.capa)}" alt="">` : '<span class="ph"></span>'}
-      <span><span class="rot">próximo post · ${quando}</span>
-      <strong>${TIPOS[prox.tipo]} · ${d}/${m}</strong>
-      <small>às ${esc(hh(prox.hora))}</small></span>`;
+    el.innerHTML = `${prox.capa ? `<img class="capa" src="${esc(prox.capa)}" alt="">` : thumbHtml(prox, 'capa')}
+      <span class="txt"><span class="rot">Próximo post, ${quando} às ${esc(hh(prox.hora))}</span>
+      <strong>${esc(prox.legenda.split('\n')[0])}</strong>
+      <small>${TIPOS[prox.tipo]} · ${d}/${m}</small></span>`;
   }
 
   function renderMes() {
@@ -264,15 +257,25 @@
       </div>`;
     }
     $('cal').innerHTML = html;
+    // Fim de semana fica estreito, a não ser que tenha post nele
+    $('cal').classList.toggle('fds', !!$('cal').querySelector('.dia:nth-child(7n) .post, .dia:nth-child(7n - 1) .post'));
 
     // Lista (celular): mês atual do cursor
     const doMes = posts.filter((p) => p.data.startsWith(`${y}-${String(m + 1).padStart(2, '0')}`));
+    const item = (p, i, l) => {
+      const [, mm, dd] = p.data.split('-');
+      const dow = DOW[(new Date(p.data + 'T12:00:00Z').getUTCDay() + 6) % 7];
+      const titulo = l[i - 1]?.data === p.data ? '' : `<p class="grupo">${p.data === hoje ? 'hoje · ' : ''}${dow} · ${dd}/${mm}</p>`;
+      return titulo + cardHtml(p);
+    };
+    // No mês atual, os dias que já passaram ficam recolhidos pra lista começar em hoje
+    const passados = doMes.filter((p) => p.data < hoje);
+    const proximos = doMes.filter((p) => p.data >= hoje);
+    const aberto = $('lista').querySelector('details')?.open;
     $('lista').innerHTML = doMes.length
-      ? doMes.map((p) => {
-          const [, mm, dd] = p.data.split('-');
-          const dow = DOW[(new Date(p.data + 'T12:00:00Z').getUTCDay() + 6) % 7];
-          return `<p class="grupo">${dow} · ${dd}/${mm}</p>${cardHtml(p)}`;
-        }).join('')
+      ? (passados.length && proximos.length
+          ? `<details${aberto ? ' open' : ''}><summary>ver ${passados.length} ${passados.length === 1 ? 'post anterior' : 'posts anteriores'}</summary>${passados.map(item).join('')}</details>${proximos.map(item).join('')}`
+          : doMes.map(item).join(''))
       : '<p class="aviso">Nenhum post neste mês.</p>';
   }
 
@@ -294,7 +297,7 @@
       <div class="modal">
         <div class="midia">${midia}</div>
         <div class="lado">
-          <p class="marca" style="margin:0">${esc(p.id)}</p>
+          <p class="marca">${esc(p.id)}</p>
           <h2>${TIPOS[p.tipo]} · ${d}/${m}/${y} às ${esc(hh(p.hora))}</h2>
           <div class="meta">
             <span class="chip status s-${s.k}"><i class="dot ${{ ok: 'd-ok', erro: 'd-erro', pausa: 'd-pausa', fila: 'd-fila' }[s.k]}"></i>${s.txt}</span>
@@ -388,7 +391,7 @@
       const [fila, pub] = await Promise.all([fetch('fila.json', { cache: 'no-store' }).then((r) => r.json()), carregarPublicados()]);
       posts = fila.posts;
       publicados = pub;
-      $('rodape').innerHTML = `Atualizado com o repositório em ${new Date(fila.geradoEm).toLocaleString('pt-BR', { timeZone: TZ })}. O status de publicado é lido ao vivo. · <a href="https://github.com/${REPO}/actions" target="_blank" rel="noopener" style="color:inherit">ver execuções do robô</a>`;
+      $('rodape').innerHTML = `Atualizado com o repositório em ${new Date(fila.geradoEm).toLocaleString('pt-BR', { timeZone: TZ })}. O status de publicado é lido ao vivo.`;
     } catch (e) {
       $('cal').outerHTML = `<p class="aviso">Não consegui carregar a fila (${esc(e.message)}).</p>`;
       return;

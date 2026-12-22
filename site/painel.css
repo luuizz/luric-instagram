@@ -1,0 +1,71 @@
+/* Base do painel: cores, tipografia e menu, usados por todas as páginas. */
+:root {
+  --amarelo: #FFD300; --preto: #000;
+  --bg: #F2F2F2; --card: #fff; --texto: #000; --linha: #D9D9D9; --grade: #ECECEC;
+  --suave: #6B6B6B; --marca: #1A1A1A; --ok: #1F7A3A; --erro: #C62828;
+  --menu: 232px; --canto: 18px;
+  /* Canto cortado do símbolo da Luric */
+  --chanfro: polygon(0 0, 100% 0, 100% calc(100% - var(--canto)), calc(100% - var(--canto)) 100%, 0 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0F0F0F; --card: #1A1A1A; --texto: #fff; --linha: #2C2C2C; --grade: #242424; --suave: #9A9A9A; --marca: #EDEDED; --ok: #5BD08A; --erro: #FF7A7A; }
+}
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--texto); font: 400 15px/1.5 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; padding-left: var(--menu); }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; box-shadow: 0 0 0 2px #000; }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 40px 36px 80px; }
+h1 { font-size: clamp(36px, 4.6vw, 64px); line-height: .95; letter-spacing: -.035em; font-weight: 700; margin: 0 0 10px; text-transform: lowercase; text-wrap: balance; }
+h1 span { color: var(--suave); }
+.sub { color: var(--suave); margin: 0 0 16px; font-size: 14px; }
+
+/* Menu lateral */
+.menu { position: fixed; inset: 0 auto 0 0; width: var(--menu); background: #000; color: #fff; display: flex; flex-direction: column; padding: 32px 16px 20px; z-index: 5; view-transition-name: menu; }
+.menu svg { width: 20px; height: 20px; flex: none; }
+.menu a { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.menu .logo { padding: 0 8px; margin-bottom: 40px; }
+.menu .logo img { display: block; width: 150px; height: auto; }
+.menu nav { display: flex; flex-direction: column; gap: 4px; }
+.menu nav a { padding: 11px 12px; color: #BDBDBD; font-size: 14px; }
+.menu nav a:hover { color: #fff; background: #1C1C1C; }
+.menu .paginas a[aria-current] { background: var(--amarelo); color: #000; font-weight: 700; --canto: 10px; clip-path: var(--chanfro); }
+.menu .curto { display: none; }
+.menu .atalhos { margin-top: auto; border-top: 1px solid #2C2C2C; padding-top: 12px; }
+.menu .atalhos a { font-size: 13px; padding: 9px 12px; }
+.menu .atalhos svg { width: 18px; height: 18px; }
+@media (prefers-color-scheme: dark) { .menu { border-right: 1px solid var(--linha); } }
+
+/* Telas médias: só os ícones */
+@media (min-width: 761px) and (max-width: 1140px) {
+  :root { --menu: 72px; }
+  .menu { padding-inline: 12px; }
+  .menu .logo { padding: 0; overflow: hidden; width: 38px; margin-inline: auto; }
+  .menu .logo img { width: 164px; flex: none; }
+  .menu nav a { justify-content: center; padding-inline: 0; }
+  .menu nav span { display: none; }
+  .wrap { padding-inline: 24px; }
+}
+
+/* Celular: logo no topo e abas embaixo */
+@media (max-width: 760px) {
+  :root { --abas: calc(60px + env(safe-area-inset-bottom)); }
+  body { padding: 0 0 var(--abas); }
+  .menu { position: static; width: auto; border: 0; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; flex-direction: row; align-items: center; justify-content: space-between; view-transition-name: none; }
+  .menu .logo { margin: 0; padding: 0; }
+  .menu .logo img { width: 126px; }
+  .menu .atalhos { margin: 0; padding: 0; border: 0; flex-direction: row; }
+  .menu .atalhos a { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .menu .atalhos svg { width: 21px; height: 21px; }
+  .menu .atalhos span, .menu .longo { display: none; }
+  .menu .paginas { position: fixed; inset: auto 0 0; height: var(--abas); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: #000; border-top: 1px solid #2C2C2C; flex-direction: row; z-index: 5; }
+  .menu .paginas a { flex: 1; flex-direction: column; justify-content: center; gap: 2px; padding: 4px; font-size: 11px; }
+  .menu .curto { display: block; }
+  .wrap { padding: 28px 16px 40px; }
+}
