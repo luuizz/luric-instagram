@@ -45,7 +45,7 @@
   <p class="marca">luric.web · instagram · <a href="./">← fila de posts</a> · <a href="relatorio.html">relatório</a></p>
   <h1>stories <span>do dia.</span></h1>
   <p class="sub">Um Story interativo por dia útil, pra postar pelo celular. A API do Instagram não coloca figurinha, então a arte já vem com o espaço livre pra ela.</p>
-  <div class="passo"><b>Como postar (1 minuto):</b> baixe a arte do dia no celular → Instagram → novo Story → escolha a arte → toque no ícone de figurinha → escolha o tipo indicado, escreva as opções abaixo e solte a figurinha no espaço em branco, embaixo do "responde aqui ↓".</div>
+  <div class="passo"><b>Como postar (1 minuto):</b> baixe a arte do dia no celular → Instagram → novo Story → escolha a arte → toque no ícone de figurinha → escolha o tipo indicado, escreva as opções abaixo e solte a figurinha no espaço em branco, embaixo do "responde aqui ↓".<br><b>Pra levar pro post:</b> toque em "copiar link do post", e no Story adicione também a figurinha <b>Link</b> e cole. Assim quem tocar vai direto pro post.</div>
   <div class="grade" id="grade"></div>
 </div>
 <dialog id="zoom"><img id="zoomImg" alt=""></dialog>
@@ -53,7 +53,22 @@
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
 const nomeDia = (d) => new Date(d + 'T12:00:00-03:00').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
-fetch('stories-do-dia/stories.json', { cache: 'no-store' }).then((r) => r.json()).then((lista) => {
+const REPO = 'luuizz/luric-instagram';
+async function publicados() {
+  for (const url of [`https://raw.githubusercontent.com/${REPO}/main/publicados.json?t=${Date.now()}`, 'publicados.json']) {
+    try { const r = await fetch(url, { cache: 'no-store' }); if (r.ok) return await r.json(); } catch {}
+  }
+  return {};
+}
+const TIPO = { reel: 'reel', carrossel: 'carrossel', estatico: 'estático' };
+async function copiar(btn) {
+  try { await navigator.clipboard.writeText(btn.dataset.link); } catch { prompt('Copie o link:', btn.dataset.link); return; }
+  const t = btn.textContent; btn.textContent = 'link copiado ✓'; setTimeout(() => (btn.textContent = t), 1800);
+}
+Promise.all([fetch('stories-do-dia/stories.json', { cache: 'no-store' }).then((r) => r.json()), publicados()]).then(([lista, pub]) => {
+  const linksDoDia = (d) => Object.entries(pub).filter(([id, v]) => id.startsWith(d) && v.permalink)
+    .sort((a, b) => (a[1].publicadoEm < b[1].publicadoEm ? -1 : 1))
+    .map(([id, v]) => `<button class="btn sec" data-link="${esc(v.permalink)}" onclick="copiar(this)">copiar link do ${TIPO[v.tipo] || 'post'} das ${new Date(v.publicadoEm).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' })}</button>`).join('');
   const g = document.getElementById('grade');
   g.innerHTML = lista.map((s) => {
     const f = s.figurinha;
@@ -67,7 +82,7 @@ fetch('stories-do-dia/stories.json', { cache: 'no-store' }).then((r) => r.json()
         <div class="tipo">${esc(f.tipo)}</div>
         ${opcoes}${extra}
         <p class="dica">${esc(s.dica)}</p>
-        <div class="acoes"><a class="btn" href="stories-do-dia/${s.data}.jpg" download="story-${s.data}.jpg">baixar arte</a></div>
+        <div class="acoes"><a class="btn" href="stories-do-dia/${s.data}.jpg" download="story-${s.data}.jpg">baixar arte</a>${linksDoDia(s.data) || `<span class="dica">o link do post aparece aqui depois que ele sair</span>`}</div>
       </div></div>`;
   }).join('');
   const alvo = document.getElementById('d' + hoje) || [...document.querySelectorAll('.st')].find((e) => !e.classList.contains('passou'));
