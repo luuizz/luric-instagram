@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>{{titulo}} · Luric.web</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icones/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luric.web">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css?v={{versao}}">
+{{estilos}}
+</head>
+<body>
+{{menu}}
+{{conteudo}}
+<script>
+// Se o navegador abriu uma cópia antiga guardada, busca a versão nova e recarrega (uma vez só por versão).
+(() => {
+  const VERSAO = '{{versao}}';
+  async function conferir() {
+    try {
+      const r = await fetch('versao.json', { cache: 'no-store' });
+      if (!r.ok) return;
+      const { versao } = await r.json();
+      if (versao === VERSAO || sessionStorage.getItem('recarregou') === versao + location.pathname || document.querySelector('dialog[open]')) return;
+      sessionStorage.setItem('recarregou', versao + location.pathname);
+      await fetch(location.href, { cache: 'reload' });
+      location.reload();
+    } catch {}
+  }
+  conferir();
+  // App salvo na tela de início fica aberto por dias: confere de novo quando ele volta
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) conferir(); });
+})();
+</script>
+</body>
+</html>

@@ -89,7 +89,7 @@ Se um post estiver aqui **e** agendado no Buffer, ele sai duas vezes. Os posts d
 
 A fila fica visível em **https://luuizz.github.io/luric-instagram/** (calendário com prévia de cada post, legenda e status).
 Pra ligar (uma vez só): **Settings > Pages > Build and deployment > Source: GitHub Actions**. Depois rode **Actions > Painel (GitHub Pages) > Run workflow**.
-As páginas ficam em `site/`. O menu (`painel.js`) e as cores (`painel.css`) são compartilhados; pra criar uma página nova, some um item em `PAGINAS` no `painel.js`. Os ícones do navegador e do app no celular estão em `site/icones/` e `site/manifest.webmanifest`.
+As páginas ficam em `site/paginas/` e todas usam o mesmo `site/layout.html`; `scripts/montar.mjs` junta tudo em `_site/` na publicação e escreve o menu. Página nova: um arquivo em `site/paginas/` e um item em `PAGINAS` no `montar.mjs`. Cores e menu estão em `site/painel.css`, os ícones em `site/icones/`.
 
 O painel se atualiza sozinho quando entram posts novos, e o status "publicado" é lido ao vivo.
 

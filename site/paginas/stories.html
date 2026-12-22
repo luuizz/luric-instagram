@@ -1,23 +1,4 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>Stories do dia · Luric.web</title>
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="icones/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#000000">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Luric.web">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="painel.css">
+<!-- titulo: Stories do dia -->
 <style>
   .sub { max-width: 720px; margin-bottom: 24px; font-size: 15px; }
   .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; }
@@ -40,9 +21,7 @@
   dialog::backdrop { background: #000C; }
   dialog img { max-height: 90vh; display: block; }
 </style>
-</head>
-<body>
-<script src="painel.js"></script>
+
 <div class="wrap">
   <h1>stories <span>do dia.</span></h1>
   <p class="sub">Um Story interativo por dia útil, pra postar pelo celular. A API do Instagram não coloca figurinha, então a arte já vem com o espaço livre pra ela.</p>
@@ -92,5 +71,3 @@ Promise.all([fetch('stories-do-dia/stories.json', { cache: 'no-store' }).then((r
   zoom.onclick = () => zoom.close();
 });
 </script>
-</body>
-</html>

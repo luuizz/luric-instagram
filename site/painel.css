@@ -10,8 +10,6 @@
 @media (prefers-color-scheme: dark) {
   :root { --bg: #0F0F0F; --card: #1A1A1A; --texto: #fff; --linha: #2C2C2C; --grade: #242424; --suave: #9A9A9A; --marca: #EDEDED; --ok: #5BD08A; --erro: #FF7A7A; }
 }
-@view-transition { navigation: auto; }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -27,7 +25,7 @@ h1 span { color: var(--suave); }
 .sub { color: var(--suave); margin: 0 0 16px; font-size: 14px; }
 
 /* Menu lateral */
-.menu { position: fixed; inset: 0 auto 0 0; width: var(--menu); background: #000; color: #fff; display: flex; flex-direction: column; padding: 32px 16px 20px; z-index: 5; view-transition-name: menu; }
+.menu { position: fixed; inset: 0 auto 0 0; width: var(--menu); background: #000; color: #fff; display: flex; flex-direction: column; padding: 32px 16px 20px; z-index: 5 }
 .menu svg { width: 20px; height: 20px; flex: none; }
 .menu a { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .menu .logo { padding: 0 8px; margin-bottom: 40px; }
@@ -57,7 +55,7 @@ h1 span { color: var(--suave); }
 @media (max-width: 760px) {
   :root { --abas: calc(60px + env(safe-area-inset-bottom)); }
   body { padding: 0 0 var(--abas); }
-  .menu { position: static; width: auto; border: 0; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; flex-direction: row; align-items: center; justify-content: space-between; view-transition-name: none; }
+  .menu { position: static; width: auto; border: 0; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; flex-direction: row; align-items: center; justify-content: space-between; }
   .menu .logo { margin: 0; padding: 0; }
   .menu .logo img { width: 126px; }
   .menu .atalhos { margin: 0; padding: 0; border: 0; flex-direction: row; }
