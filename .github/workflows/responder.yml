@@ -1,0 +1,32 @@
+name: Responder comentário
+
+# Só roda quando alguém dispara à mão, com o id do comentário e o texto aprovado.
+on:
+  workflow_dispatch:
+    inputs:
+      comentario:
+        description: 'Id do comentário (vem do relatório, em "Comentários sem resposta")'
+        required: true
+      texto:
+        description: 'Texto da resposta'
+        required: true
+
+jobs:
+  responder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Responder
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GRAPH_HOST: ${{ vars.GRAPH_HOST }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+          COMENTARIO_ID: ${{ inputs.comentario }}
+          TEXTO: ${{ inputs.texto }}
+        run: node scripts/responder.mjs
